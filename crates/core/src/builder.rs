@@ -144,6 +144,36 @@ impl ResourceBuilder<'_> {
         self
     }
 
+    /// Overrides the executable runner (e.g. `"bun"`, `"pnpm"`, `"tsnx"`).
+    /// When switching from `npm`/`bun`/`pnpm` to a direct CLI like `"tsnx"`,
+    /// a leading `"run"` subcommand is removed automatically (`tsnx dev`).
+    pub fn with_runner(self, runner: &str) -> Self {
+        if let ResourceKind::Executable { command, args } = &mut self.resource.kind {
+            *command = runner.to_owned();
+            let is_pkg_mgr = matches!(runner, "npm" | "bun" | "pnpm" | "yarn");
+            if !is_pkg_mgr && args.first().is_some_and(|a| a == "run") {
+                args.remove(0);
+            } else if is_pkg_mgr && args.len() == 1 {
+                args.insert(0, "run".to_owned());
+            }
+        }
+        self
+    }
+
+    /// Overrides the script/subcommand for `add_tsnx`, `add_npm`, or `add_bun` (e.g. `"start"`).
+    pub fn with_script(self, script: &str) -> Self {
+        if let ResourceKind::Executable { args, .. } = &mut self.resource.kind {
+            if args.first().is_some_and(|a| a == "run") && args.len() >= 2 {
+                args[1] = script.to_owned();
+            } else if !args.is_empty() {
+                args[0] = script.to_owned();
+            } else {
+                args.push(script.to_owned());
+            }
+        }
+        self
+    }
+
     /// Mounts a host path or named volume into a container (`-v <host>:<container>`).
     pub fn with_volume(self, host: &str, container: &str) -> Self {
         self.resource.volumes.push((host.to_owned(), container.to_owned()));
@@ -252,10 +282,18 @@ mod tests {
     fn ts_presets_set_working_dir_and_script() {
         let mut b = Studio::builder();
         b.add_tsnx("ts-api", "apps/ts-api").with_port(4000);
-        b.add_bun("worker", "apps/worker", "start");
+        b.add_tsnx("ts-cli", "apps/ts-cli").with_runner("tsnx").with_script("start");
+        b.add_bun("worker", "apps/worker", "start").with_script("watch");
         let m = b.build().unwrap();
         assert_eq!(m.resources()[0].working_dir.as_deref(), Some("apps/ts-api"));
-        assert_eq!(m.resources()[1].working_dir.as_deref(), Some("apps/worker"));
+        assert!(matches!(
+            &m.resources()[1].kind,
+            ResourceKind::Executable { command, args } if command == "tsnx" && args == &["start"]
+        ));
+        assert!(matches!(
+            &m.resources()[2].kind,
+            ResourceKind::Executable { command, args } if command == "bun" && args == &["run", "watch"]
+        ));
     }
 
     #[test]
