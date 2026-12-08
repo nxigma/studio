@@ -1,6 +1,19 @@
-# Nxigma Studio
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/dashboard/public/nxigma-appicon-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="apps/dashboard/public/nxigma-appicon-light.svg" />
+    <img src="apps/dashboard/public/nxigma-appicon-light.svg" alt="Nxigma Studio" width="72" height="72" />
+  </picture>
 
-Aspire-style local development orchestrator and observability dashboard built on [RustNX](https://github.com/nxigma/rustnx).
+  <h1>Nxigma Studio</h1>
+  <p>
+    <strong>Code-first local dev orchestrator and live diagnostic dashboard for <a href="https://github.com/nxigma/rustnx">RustNX</a>.</strong>
+  </p>
+</div>
+
+> **Positioning:** Nxigma Studio is **.NET Aspire for Rust / RustNX** — built for the *local inner-loop* while developing on your machine. It is **not** a production observability platform like Grafana:
+> - Studio **starts, wires, and watches** your local projects and containers (`PORT`, `services__*`, `ConnectionStrings__*`, `OTEL_*`, readiness checks, file-watch auto-restart).
+> - Its Console, Structured Logs, Traces, and Metrics views are **in-memory** for live debugging during a dev session, not long-term production retention or alerting.
 
 ## Features
 
