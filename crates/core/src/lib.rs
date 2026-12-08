@@ -6,7 +6,7 @@
 //! - [`model`]: the validated, immutable [`StudioModel`]
 //!
 //! ```
-//! use studio_core::Studio;
+//! use nxigma_studio_core::Studio;
 //!
 //! let mut b = Studio::builder();
 //! let db = b.add_container("db", "postgres:16").with_port(5432).id();

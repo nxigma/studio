@@ -3,8 +3,8 @@
 use http::StatusCode;
 use rustnx::web::{FromBody, FromServices, Results, WebApplication, WebResponse, WebResult};
 use serde::Serialize;
-use studio_telemetry::TelemetryStore;
-use studio_telemetry::otlp::{ExportLogsServiceRequest, ExportTraceServiceRequest};
+use nxigma_studio_telemetry::TelemetryStore;
+use nxigma_studio_telemetry::otlp::{ExportLogsServiceRequest, ExportTraceServiceRequest};
 
 #[derive(Serialize)]
 struct OtlpAck {}

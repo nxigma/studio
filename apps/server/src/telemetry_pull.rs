@@ -4,8 +4,8 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use studio_orchestrator::{Event, Orchestrator, Status};
-use studio_telemetry::{RustnxSpan, TelemetryStore, parse_prometheus};
+use nxigma_studio_orchestrator::{Event, Orchestrator, Status};
+use nxigma_studio_telemetry::{RustnxSpan, TelemetryStore, parse_prometheus};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::TcpStream;
 

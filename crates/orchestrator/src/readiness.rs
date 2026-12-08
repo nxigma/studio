@@ -3,7 +3,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use studio_core::{ReadyCheck, Resource};
+use nxigma_studio_core::{ReadyCheck, Resource};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 

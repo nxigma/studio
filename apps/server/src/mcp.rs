@@ -6,8 +6,8 @@ use http::StatusCode;
 use rustnx::web::{FromBody, FromServices, Results, WebApplication, WebResponse, WebResult};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use studio_orchestrator::Orchestrator;
-use studio_telemetry::TelemetryStore;
+use nxigma_studio_orchestrator::Orchestrator;
+use nxigma_studio_telemetry::TelemetryStore;
 
 #[derive(Deserialize)]
 struct RpcRequest {

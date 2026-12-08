@@ -2,3 +2,11 @@
 members = ["apps/server", "apps/host", "crates/core", "crates/orchestrator", "crates/telemetry", "samples/api"]
 default-members = ["apps/host"]
 resolver = "3"
+
+[workspace.package]
+version = "0.2.2"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/nxigma/studio"
+homepage = "https://github.com/nxigma/studio"
+authors = ["Nxigma"]

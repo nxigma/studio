@@ -1,7 +1,7 @@
 //! Turns a `Resource` into the OS command that runs it, including the
 //! environment Studio injects (port, discovery URLs, user env).
 
-use studio_core::{Resource, ResourceKind, StudioModel};
+use nxigma_studio_core::{Resource, ResourceKind, StudioModel};
 use tokio::process::Command;
 
 /// Name of the container started for a resource.

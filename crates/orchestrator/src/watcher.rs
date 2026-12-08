@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
-use studio_core::{Resource, ResourceKind};
+use nxigma_studio_core::{Resource, ResourceKind};
 
 use crate::orchestrator::Orchestrator;
 use crate::state::StateStore;

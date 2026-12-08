@@ -1,5 +1,5 @@
-use studio_telemetry::TelemetryStore;
-use studio_telemetry::otlp::{ExportLogsServiceRequest, ExportTraceServiceRequest};
+use nxigma_studio_telemetry::TelemetryStore;
+use nxigma_studio_telemetry::otlp::{ExportLogsServiceRequest, ExportTraceServiceRequest};
 
 #[test]
 fn ingests_otlp_traces_with_string_timestamps() {

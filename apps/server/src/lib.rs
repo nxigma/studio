@@ -11,10 +11,10 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use rustnx::web::WebApplication;
-pub use studio_core::Studio;
-use studio_core::StudioBuilder;
-use studio_orchestrator::Orchestrator;
-use studio_telemetry::TelemetryStore;
+pub use nxigma_studio_core::Studio;
+use nxigma_studio_core::StudioBuilder;
+use nxigma_studio_orchestrator::Orchestrator;
+use nxigma_studio_telemetry::TelemetryStore;
 
 /// Runs Studio for the given application model: starts the orchestrator,
 /// the dashboard and the API. Command-line args are passed to RustNX
@@ -22,9 +22,9 @@ use studio_telemetry::TelemetryStore;
 ///
 /// ```no_run
 /// # async fn demo() -> Result<(), Box<dyn std::error::Error>> {
-/// let mut studio = studio_server::Studio::builder();
+/// let mut studio = nxigma_studio::Studio::builder();
 /// studio.add_executable("hello", "echo", &["hi"]);
-/// studio_server::run(studio).await
+/// nxigma_studio::run(studio).await
 /// # }
 /// ```
 pub async fn run(studio: StudioBuilder) -> Result<(), Box<dyn std::error::Error>> {

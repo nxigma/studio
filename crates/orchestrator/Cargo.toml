@@ -1,9 +1,13 @@
 [package]
-name = "studio-orchestrator"
-version = "0.2.1"
-edition = "2024"
+name = "nxigma-studio-orchestrator"
+description = "Process/container orchestrator, readiness probing, and file watcher for Nxigma Studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [dependencies]
+nxigma-studio-core = { version = "0.2.2", path = "../core" }
 serde = { version = "1", features = ["derive"] }
-studio-core = { path = "../core" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "io-util", "net", "sync", "time"] }

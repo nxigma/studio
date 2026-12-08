@@ -7,8 +7,8 @@ use std::path::PathBuf;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use common::{orchestrator, wait_for};
-use studio_core::Studio;
-use studio_orchestrator::Status;
+use nxigma_studio_core::Studio;
+use nxigma_studio_orchestrator::Status;
 
 struct TempDir(PathBuf);
 

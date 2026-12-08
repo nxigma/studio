@@ -5,8 +5,8 @@ use rustnx::web::{
     FromRoute, FromServices, Results, WebApplication, WebBody, WebError, WebResponse, WebResult,
 };
 use serde::Serialize;
-use studio_core::Resource;
-use studio_orchestrator::{Orchestrator, Status};
+use nxigma_studio_core::Resource;
+use nxigma_studio_orchestrator::{Orchestrator, Status};
 
 use crate::telemetry_pull::fetch_body;
 

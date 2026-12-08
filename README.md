@@ -25,28 +25,26 @@
 
 ## Quick Start
 
-1. Build the dashboard UI:
+Add `nxigma-studio` to your AppHost crate:
 
-```bash
-cd apps/dashboard
-npm install
-npm run build
-cd ../..
+```toml
+[dependencies]
+nxigma-studio = "0.2.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-2. Run the sample AppHost (`apps/host` + `samples/api`):
+Or run the sample AppHost in this repository:
 
 ```bash
 rustnx run
-# or: cargo run -p studio-host -- --Server:Port=3000
 ```
 
-3. Open `http://localhost:3000/`.
+Then open `http://localhost:3000/`.
 
 ## Example AppHost
 
 ```rust
-use studio_server::Studio;
+use nxigma_studio::Studio;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -65,16 +63,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .add_executable("poller", "sh", &["-c", "curl -s $services__api__url/"])
         .with_reference(api);
 
-    studio_server::run(studio).await
+    nxigma_studio::run(studio).await
 }
 ```
 
 ## Workspace Layout
 
-- `crates/core` (`studio-core`): Fluent builder, resource model, dependency DAG validation.
-- `crates/orchestrator` (`studio-orchestrator`): Process/container lifecycle, readiness probing, file watcher, log capture.
-- `crates/telemetry` (`studio-telemetry`): OTLP/HTTP JSON collector, Prometheus parser, metrics history.
-- `apps/server` (`studio-server`): RustNX web server hosting REST API, SSE `/api/events`, MCP `/mcp`, and embedded dashboard.
+- `crates/core` (`nxigma-studio-core`): Fluent builder, resource model, dependency DAG validation.
+- `crates/orchestrator` (`nxigma-studio-orchestrator`): Process/container lifecycle, readiness probing, file watcher, log capture.
+- `crates/telemetry` (`nxigma-studio-telemetry`): OTLP/HTTP JSON collector, Prometheus parser, metrics history.
+- `apps/server` (`nxigma-studio`): RustNX web server hosting REST API, SSE `/api/events`, MCP `/mcp`, and embedded dashboard.
 - `apps/dashboard`: Svelte 5 + Vite + Tailwind v4 frontend.
 - `apps/host` (`studio-host`): Sample AppHost binary.
 - `samples/api` (`sample-api`): Sample RustNX service with `rustnx-telemetry`, `rustnx-resilience`, and `rustnx-openapi`.

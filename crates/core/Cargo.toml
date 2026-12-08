@@ -1,7 +1,11 @@
 [package]
-name = "studio-core"
-version = "0.2.1"
-edition = "2024"
+name = "nxigma-studio-core"
+description = "Code-first AppHost resource model and dependency graph for Nxigma Studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

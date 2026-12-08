@@ -328,6 +328,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "nxigma-studio"
+version = "0.2.2"
+dependencies = [
+ "futures-util",
+ "http",
+ "nxigma-studio-core",
+ "nxigma-studio-orchestrator",
+ "nxigma-studio-telemetry",
+ "rust-embed",
+ "rustnx",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "nxigma-studio-core"
+version = "0.2.2"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "nxigma-studio-orchestrator"
+version = "0.2.2"
+dependencies = [
+ "nxigma-studio-core",
+ "serde",
+ "tokio",
+]
+
+[[package]]
+name = "nxigma-studio-telemetry"
+version = "0.2.2"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -534,7 +575,7 @@ dependencies = [
 
 [[package]]
 name = "sample-api"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "http",
  "rustnx",
@@ -675,51 +716,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "studio-core"
-version = "0.2.1"
-dependencies = [
- "serde",
-]
-
-[[package]]
 name = "studio-host"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
- "studio-server",
- "tokio",
-]
-
-[[package]]
-name = "studio-orchestrator"
-version = "0.2.1"
-dependencies = [
- "serde",
- "studio-core",
- "tokio",
-]
-
-[[package]]
-name = "studio-server"
-version = "0.2.1"
-dependencies = [
- "futures-util",
- "http",
- "rust-embed",
- "rustnx",
- "serde",
- "serde_json",
- "studio-core",
- "studio-orchestrator",
- "studio-telemetry",
- "tokio",
-]
-
-[[package]]
-name = "studio-telemetry"
-version = "0.2.1"
-dependencies = [
- "serde",
- "serde_json",
+ "nxigma-studio",
  "tokio",
 ]
 

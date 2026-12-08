@@ -1,7 +1,7 @@
 //! Sample Studio host (the equivalent of Aspire's AppHost).
 //! Describe your application here; `cargo run -p studio-host` starts it all.
 
-use studio_server::Studio;
+use nxigma_studio::Studio;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -26,5 +26,5 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .with_reference(api);
 
-    studio_server::run(studio).await
+    nxigma_studio::run(studio).await
 }

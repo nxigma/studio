@@ -4,8 +4,8 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use studio_core::{ResourceId, StudioBuilder};
-use studio_orchestrator::{Orchestrator, Status};
+use nxigma_studio_core::{ResourceId, StudioBuilder};
+use nxigma_studio_orchestrator::{Orchestrator, Status};
 use tokio::net::TcpListener;
 
 pub fn orchestrator(b: StudioBuilder) -> Orchestrator {

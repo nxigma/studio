@@ -5,8 +5,8 @@ mod common;
 use std::time::Duration;
 
 use common::{is_failed, orchestrator, wait_for};
-use studio_core::Studio;
-use studio_orchestrator::{Event, Status};
+use nxigma_studio_core::Studio;
+use nxigma_studio_orchestrator::{Event, Status};
 
 #[tokio::test]
 async fn captures_logs_env_and_exit() {

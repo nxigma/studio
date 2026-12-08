@@ -4,9 +4,9 @@ use rust_embed::RustEmbed;
 use rustnx::web::{WebApplication, WebResult};
 
 /// Built Vite output (`npm run build` in `apps/dashboard`).
-/// Read from disk in debug builds, embedded into the binary in release builds.
+/// Bundled inside the crate so `cargo publish` ships the UI without requiring Node.js.
 #[derive(RustEmbed)]
-#[folder = "../dashboard/dist"]
+#[folder = "dist"]
 #[allow_missing = true]
 struct Assets;
 

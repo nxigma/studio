@@ -12,7 +12,7 @@ use std::process::Stdio;
 use std::sync::Arc;
 use std::time::Duration;
 
-use studio_core::{Resource, ResourceId, StudioModel};
+use nxigma_studio_core::{Resource, ResourceId, StudioModel};
 use tokio::process::Command;
 use tokio::sync::broadcast;
 

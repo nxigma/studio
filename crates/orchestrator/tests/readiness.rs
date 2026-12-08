@@ -5,8 +5,8 @@ mod common;
 use std::time::Duration;
 
 use common::{free_port, is_failed, orchestrator, wait_for};
-use studio_core::Studio;
-use studio_orchestrator::Status;
+use nxigma_studio_core::Studio;
+use nxigma_studio_orchestrator::Status;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 

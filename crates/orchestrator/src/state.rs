@@ -5,7 +5,7 @@ use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use studio_core::{ResourceId, StudioModel};
+use nxigma_studio_core::{ResourceId, StudioModel};
 use tokio::sync::{Notify, broadcast};
 
 use crate::status::{Event, LogLine, Status};

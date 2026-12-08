@@ -3,8 +3,8 @@
 use std::time::Duration;
 
 use rustnx::web::{CancellationToken, FromServices, Results, SseEvent, SseResponse, WebApplication, WebResult};
-use studio_orchestrator::{Event, Orchestrator};
-use studio_telemetry::{TelemetryEvent, TelemetryStore};
+use nxigma_studio_orchestrator::{Event, Orchestrator};
+use nxigma_studio_telemetry::{TelemetryEvent, TelemetryStore};
 use tokio::sync::broadcast::error::RecvError;
 
 pub(crate) fn map_routes(app: &mut WebApplication) -> WebResult<()> {
