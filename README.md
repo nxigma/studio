@@ -7,7 +7,7 @@
 
   <h1>Nxigma Studio</h1>
   <p>
-    <strong>Code-first local dev orchestrator and live diagnostic dashboard for <a href="https://github.com/nxigma/rustnx">RustNX</a>.</strong>
+    <strong>Code-first local dev orchestrator and live diagnostic dashboard for <a href="https://github.com/nxigma/rustnx">RustNX</a> &amp; <a href="https://github.com/nxigma/tsnx">TSNX</a>.</strong>
   </p>
 </div>
 
@@ -17,7 +17,7 @@
 
 ## Features
 
-- **Code-first AppHost (`studio-core`)**: Define `Project`, `Executable`, `Container`, `add_postgres`, and `add_redis` resources with dependencies (`with_reference`), HTTP/TCP readiness checks, volumes, extra args, custom commands (`with_command`), and file watching (`with_watch`).
+- **Code-first AppHost (`studio-core`)**: Define `Project` (RustNX), `add_tsnx` / `add_npm` / `add_bun` (TSNX / Node / Bun), `Executable`, `Container`, `add_postgres`, and `add_redis` resources with dependencies (`with_reference`), `with_working_dir`, HTTP/TCP readiness checks, volumes, extra args, custom commands (`with_command`), and file watching (`with_watch`).
 - **Orchestrator (`studio-orchestrator`)**: Dependency-ordered startup with readiness gates, automatic `PORT`, `services__<name>__url`, `ConnectionStrings__<name>`, and `OTEL_*` env injection, bounded log buffers, file watcher auto-restart, and clean shutdown.
 - **Telemetry (`studio-telemetry`)**: OTLP/HTTP JSON ingest (`POST /v1/traces`, `POST /v1/logs`), automatic live span pull (`/_rustnx/telemetry`) and Prometheus `/metrics` scraping from `rustnx-telemetry` services.
 - **Dashboard (`apps/dashboard`)**: Svelte 5 + Vite + Tailwind v4 UI embedded into `studio-server` (`rust-embed` + `map_assets`), featuring Light/Dark/System theme switcher, **Resources** (Table, Dependency Graph, Details & Masked Env Inspector), **Console** logs, **Structured** logs, **Traces** (Waterfall Timeline), **Metrics** (time-series chart + P50/P95/P99 latency), and **OpenAPI** (+ Scalar UI).

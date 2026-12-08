@@ -42,6 +42,7 @@ mod tests {
             kind: ResourceKind::Project { path: name.into() },
             port: None,
             env: vec![],
+            working_dir: None,
             volumes: vec![],
             args: vec![],
             references: deps.iter().map(|&d| ResourceId::new(d)).collect(),

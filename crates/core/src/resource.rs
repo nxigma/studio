@@ -58,6 +58,7 @@ pub struct Resource {
     pub kind: ResourceKind,
     pub port: Option<u16>,
     pub env: Vec<(String, String)>,
+    pub working_dir: Option<String>,
     pub volumes: Vec<(String, String)>,
     pub args: Vec<String>,
     pub references: Vec<ResourceId>,

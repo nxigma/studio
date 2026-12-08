@@ -92,6 +92,9 @@ impl Orchestrator {
                 },
             );
             let mut cmd = Command::new(&spec.command);
+            if let Some(dir) = &r.working_dir {
+                cmd.current_dir(dir);
+            }
             cmd.args(&spec.args)
                 .envs(env)
                 .stdout(Stdio::piped())

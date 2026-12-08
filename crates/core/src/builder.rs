@@ -38,6 +38,7 @@ impl StudioBuilder {
             kind,
             port: None,
             env: Vec::new(),
+            working_dir: None,
             volumes: Vec::new(),
             args: Vec::new(),
             references: Vec::new(),
@@ -67,6 +68,24 @@ impl StudioBuilder {
 
     pub fn add_container(&mut self, name: &str, image: &str) -> ResourceBuilder<'_> {
         self.add(name, ResourceKind::Container { image: image.to_owned() })
+    }
+
+    /// Adds a Node/TypeScript script run via `npm run <script>` inside `path`.
+    pub fn add_npm(&mut self, name: &str, path: &str, script: &str) -> ResourceBuilder<'_> {
+        self.add_executable(name, "npm", &["run", script])
+            .with_working_dir(path)
+            .with_env("BROWSER", "none")
+    }
+
+    /// Adds a Bun/TypeScript script run via `bun run <script>` inside `path`.
+    pub fn add_bun(&mut self, name: &str, path: &str, script: &str) -> ResourceBuilder<'_> {
+        self.add_executable(name, "bun", &["run", script])
+            .with_working_dir(path)
+    }
+
+    /// Adds a TSNX TypeScript project (`npm run dev` inside `path`).
+    pub fn add_tsnx(&mut self, name: &str, path: &str) -> ResourceBuilder<'_> {
+        self.add_npm(name, path, "dev")
     }
 
     /// Adds a Postgres 16 container (`:5432`) with TCP readiness and a `ConnectionStrings__<name>` value.
@@ -116,6 +135,12 @@ impl ResourceBuilder<'_> {
 
     pub fn with_env(self, key: &str, value: &str) -> Self {
         self.resource.env.push((key.to_owned(), value.to_owned()));
+        self
+    }
+
+    /// Sets the working directory for `Project` or `Executable` resources.
+    pub fn with_working_dir(self, dir: &str) -> Self {
+        self.resource.working_dir = Some(dir.to_owned());
         self
     }
 
@@ -221,6 +246,16 @@ mod tests {
         let c = b.add_project("c", "c").with_reference(a).id();
         b.resources[a.index()].references.push(c);
         assert!(matches!(b.build(), Err(ModelError::Cycle(_))));
+    }
+
+    #[test]
+    fn ts_presets_set_working_dir_and_script() {
+        let mut b = Studio::builder();
+        b.add_tsnx("ts-api", "apps/ts-api").with_port(4000);
+        b.add_bun("worker", "apps/worker", "start");
+        let m = b.build().unwrap();
+        assert_eq!(m.resources()[0].working_dir.as_deref(), Some("apps/ts-api"));
+        assert_eq!(m.resources()[1].working_dir.as_deref(), Some("apps/worker"));
     }
 
     #[test]

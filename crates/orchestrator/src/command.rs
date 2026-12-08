@@ -22,10 +22,14 @@ pub(crate) fn preview(r: &Resource) -> String {
         }
         ResourceKind::Executable { command, args } => {
             let all: Vec<&str> = args.iter().chain(&r.args).map(String::as_str).collect();
-            if all.is_empty() {
+            let base = if all.is_empty() {
                 command.clone()
             } else {
                 format!("{command} {}", all.join(" "))
+            };
+            match &r.working_dir {
+                Some(dir) => format!("{base} (in {dir})"),
+                None => base,
             }
         }
         ResourceKind::Container { image } => {
@@ -73,6 +77,9 @@ pub(crate) fn build(model: &StudioModel, r: &Resource, otlp_endpoint: Option<&st
             cmd.arg(image).args(&r.args);
             return cmd; // env is passed to the container, not the docker client
         }
+    }
+    if let Some(dir) = &r.working_dir {
+        cmd.current_dir(dir);
     }
     cmd.envs(env);
     cmd

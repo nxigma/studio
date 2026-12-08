@@ -120,3 +120,16 @@ async fn injects_connection_string_and_runs_custom_command() {
     }
     panic!("expected ConnectionStrings__pg in logs, got: {:?}", o.logs(api));
 }
+
+#[tokio::test]
+async fn runs_executable_inside_working_dir() {
+    let mut b = Studio::builder();
+    let id = b
+        .add_executable("pwd-check", "sh", &["-c", "pwd"])
+        .with_working_dir("tests")
+        .id();
+    let o = orchestrator(b);
+    o.start_all().await;
+    wait_for(&o, id, |s| matches!(s, Status::Exited { .. })).await;
+    assert!(o.logs(id).iter().any(|l| l.line.ends_with("/tests")));
+}
