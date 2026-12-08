@@ -534,7 +534,7 @@ dependencies = [
 
 [[package]]
 name = "sample-api"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "http",
  "rustnx",
@@ -676,14 +676,14 @@ dependencies = [
 
 [[package]]
 name = "studio-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "studio-host"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "studio-server",
  "tokio",
@@ -691,7 +691,7 @@ dependencies = [
 
 [[package]]
 name = "studio-orchestrator"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "studio-core",
@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "studio-server"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "futures-util",
  "http",
@@ -716,7 +716,7 @@ dependencies = [
 
 [[package]]
 name = "studio-telemetry"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
