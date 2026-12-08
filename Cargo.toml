@@ -1,0 +1,4 @@
+[workspace]
+members = ["apps/server", "apps/host", "crates/core", "crates/orchestrator", "crates/telemetry", "samples/api"]
+default-members = ["apps/host"]
+resolver = "3"
